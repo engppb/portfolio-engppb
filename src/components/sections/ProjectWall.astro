@@ -46,16 +46,16 @@ const list = featuredOnly ? getFeaturedProjects() : projects;
               </span>
             </div>
 
-            <div class="tile__logos" aria-hidden="true">
+            <div class="tile__preview" aria-hidden="true">
               <img
-                class="tile__logo tile__logo--mono"
-                src={project.logo}
-                alt=""
+                class="tile__screenshot"
+                src={project.screenshot}
+                alt={project.name}
                 loading="lazy"
                 onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
               />
               <img
-                class="tile__logo tile__logo--color"
+                class="tile__logo tile__logo--mono"
                 src={project.logo}
                 alt=""
                 loading="lazy"
@@ -162,14 +162,31 @@ const list = featuredOnly ? getFeaturedProjects() : projects;
     color: #4fd2ff;
   }
 
-  .tile__logos {
+  .tile__preview {
     position: relative;
     z-index: 1;
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 100px;
+    min-height: 140px;
     margin: 16px 0;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #0a0c0e;
+  }
+
+  .tile__screenshot {
+    width: 100%;
+    height: 100%;
+    max-height: 160px;
+    object-fit: cover;
+    transition: transform 0.5s, filter 0.5s;
+    filter: drop-shadow(0 8px 24px rgba(0,0,0,0.4));
+  }
+
+  .tile:hover .tile__screenshot {
+    transform: scale(1.03);
+    filter: drop-shadow(0 12px 32px rgba(0,0,0,0.5));
   }
 
   .tile__logo {

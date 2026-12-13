@@ -20,7 +20,7 @@ const sizeClass = size === 'big' ? 'btn--big' : '';
   href={href}
   target={target}
   rel={rel}
-  class="btn magnetic {variantClass} {sizeClass} {className}"
+  class:list={['btn', 'magnetic', variantClass, sizeClass, className]}
   {...(isLink ? {} : { type: 'button' })}
   data-magnetic
 >

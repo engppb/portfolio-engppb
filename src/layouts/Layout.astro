@@ -1,15 +1,8 @@
 ---
 import '../styles/global.css';
-import Intro from '../components/sections/Intro.astro';
 import Header from '../components/sections/Header.astro';
+import FloatingSticker from '../components/ui/FloatingSticker.astro';
 import { ui, type Locale, getLocaleFromUrl } from '../data/i18n';
-
-interface Props {
-  title?: string;
-  description?: string;
-  ogImage?: string;
-  locale?: Locale;
-}
 
 const {
   title = 'EngPPB | Desenvolvedor Web Full-stack',
@@ -73,7 +66,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
           description: 'Engenheiro Mecânico e de Segurança do Trabalho + Desenvolvedor Web. Crio sites que parecem a sua marca e trabalham para o seu negócio.',
           url: canonicalURL,
           image: new URL('/images/avatar-redes.webp', Astro.site).toString(),
-          email: 'mailto:engppb@icloud.com',
+          email: 'mailto:paulinx42@icloud.com',
           telephone: '+55-81-98144-8976',
           address: { '@type': 'PostalAddress', addressLocality: 'Recife', addressRegion: 'PE', addressCountry: 'BR' },
           knowsLanguage: ['pt-BR', 'en-US', 'es-ES'],
@@ -92,9 +85,9 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
           url: canonicalURL,
           image: new URL(ogImage, Astro.site).toString(),
           telephone: '+55-81-98144-8976',
-          email: 'engppb@icloud.com',
-          priceRange: 'USD 390 - USD 990',
-          currenciesAccepted: 'USD, BRL',
+          email: 'paulinx42@icloud.com',
+          priceRange: 'BRL 1950 - BRL 4950',
+          currenciesAccepted: 'BRL',
           areaServed: [{ '@type': 'Country', name: 'Brazil' }, { '@type': 'Country', name: 'Global' }],
           serviceType: ['Desenvolvimento Web', 'Landing Pages', 'E-commerce', 'Sistemas de Reservas', 'Painéis Admin'],
           availableLanguage: ['pt-BR', 'en-US', 'es-ES'],
@@ -102,9 +95,9 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
             '@type': 'OfferCatalog',
             name: 'Planos de Site',
             itemListElement: [
-              { '@type': 'Offer', name: 'Identidade', description: 'Design sob medida, até 5 seções, catálogo, WhatsApp, domínio próprio.', price: '390', priceCurrency: 'USD' },
-              { '@type': 'Offer', name: 'Funcional', description: 'Tudo do Identidade + reservas online ou pedidos com Mercado Pago + painel.', price: '690', priceCurrency: 'USD' },
-              { '@type': 'Offer', name: 'Completa', description: 'Reservas e pedidos, cardápio editável, QR nas mesas, PDF para impressão, admin próprio, até 40 produtos.', price: '990', priceCurrency: 'USD' },
+              { '@type': 'Offer', name: 'Identidade', description: 'Design sob medida, até 5 seções, catálogo, WhatsApp, domínio próprio.', price: '1950', priceCurrency: 'BRL' },
+              { '@type': 'Offer', name: 'Funcional', description: 'Tudo do Identidade + reservas online ou pedidos com Mercado Pago + painel.', price: '3450', priceCurrency: 'BRL' },
+              { '@type': 'Offer', name: 'Completa', description: 'Reservas e pedidos, cardápio editável, QR nas mesas, PDF para impressão, admin próprio, até 40 produtos.', price: '4950', priceCurrency: 'BRL' },
             ],
           },
         },
@@ -120,7 +113,6 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
     })} />
   </head>
   <body>
-    <Intro />
     <Header locale={locale} t={t} />
     <main id="top">
       <slot />
@@ -132,8 +124,10 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
       </div>
     </footer>
 
+    <FloatingSticker />
+
     <!-- Client-side hydration entry -->
-    <script type="module" src="/scripts/main.ts"></script>
+    <script type="module" src="/scripts/main.js"></script>
   </body>
 </html>
 

@@ -3,12 +3,12 @@ import Layout from '../layouts/Layout.astro';
 import Hero from '../components/sections/Hero.astro';
 import Ribbon from '../components/sections/Ribbon.astro';
 import ProjectWall from '../components/sections/ProjectWall.astro';
-import ClientRows from '../components/sections/ClientRows.astro';
 import LabAccordion from '../components/sections/LabAccordion.astro';
 import Pricing from '../components/sections/Pricing.astro';
 import About from '../components/sections/About.astro';
 import Social from '../components/sections/Social.astro';
 import Contact from '../components/sections/Contact.astro';
+import Intro from '../components/sections/Intro.astro';
 import { ui, getLocaleFromUrl, type Locale } from '../data/i18n';
 
 const locale = getLocaleFromUrl(Astro.url);
@@ -18,11 +18,12 @@ const pageTitle = 'EngPPB | Desenvolvedor Web Full-stack · Sites que parecem su
 const pageDesc = 'Crio sites que parecem a sua marca e trabalham para o seu negócio. Engenheiro + Dev. Astro, React, Vue, GSAP, Tailwind. Disponível para projetos.';
 ---
 
+<Intro />
+
 <Layout title={pageTitle} description={pageDesc} locale={locale}>
   <Hero t={t} />
   <Ribbon />
   <ProjectWall t={t} featuredOnly={true} />
-  <ClientRows t={t} />
   <LabAccordion t={t} />
   <Pricing t={t} />
   <About t={t} />

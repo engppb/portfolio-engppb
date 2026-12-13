@@ -3,12 +3,19 @@ interface Props {
   class?: string;
   width?: number;
   height?: number;
+  variant?: 'default' | 'intro';
 }
 
-const { class: className = '', width, height } = Astro.props;
+const { class: className = '', width, height, variant = 'default' } = Astro.props;
 
-const logoSvg = `
-<svg class="logo" viewBox="0 0 120 120" aria-hidden="true" fill="none" width="${width || 120}" height="${height || 120}">
+const isIntro = variant === 'intro';
+const logoClasses = isIntro ? 'af' : 'logo';
+const outerPathClass = isIntro ? 'af__a' : '';
+const innerPathClass = isIntro ? 'af__f' : '';
+const circleClass = isIntro ? 'af__f' : '';
+---
+
+<svg class={logoClasses} viewBox="0 0 120 120" aria-hidden="true" fill="none" width={width || 120} height={height || 120} class:list={className}>
   <defs>
     <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#4fd2ff"/>
@@ -16,19 +23,23 @@ const logoSvg = `
     </linearGradient>
   </defs>
   <!-- Outer hexagon -->
-  <path d="M60 4 L113.6 34 L113.6 86 L60 116 L6.4 86 L6.4 34 Z" 
+  <path class={outerPathClass} d="M60 4 L113.6 34 L113.6 86 L60 116 L6.4 86 L6.4 34 Z" 
         stroke="url(#logoGrad)" stroke-width="2.5" fill="rgba(79,210,255,0.05)"/>
   <!-- Inner geometric pattern -->
-  <path d="M60 24 L88 52 L88 76 L60 104 L32 76 L32 52 Z" 
+  <path class={innerPathClass} d="M60 24 L88 52 L88 76 L60 104 L32 76 L32 52 Z" 
         stroke="url(#logoGrad)" stroke-width="1.5" fill="none" opacity="0.6"/>
-  <circle cx="60" cy="60" r="18" stroke="url(#logoGrad)" stroke-width="1.5" fill="none" opacity="0.4"/>
+  <circle class={circleClass} cx="60" cy="60" r="18" stroke="url(#logoGrad)" stroke-width="1.5" fill="none" opacity="0.4"/>
   <!-- Initials PA -->
-  <text x="60" y="68" text-anchor="middle" font-family="Geist, system-ui, sans-serif" 
-        font-weight="800" font-size="36" fill="url(#logoGrad)" letter-spacing="-2">
-    PA
-  </text>
+  {isIntro ? (
+    <>
+      <g class="af__wk" aria-hidden="true">
+        <text class="k" x="50" y="68" text-anchor="middle" font-family="Geist, system-ui, sans-serif" font-weight="800" font-size="36" fill="url(#logoGrad)" letter-spacing="-2">P</text>
+      </g>
+      <g class="af__bk" aria-hidden="true">
+        <text class="k" x="70" y="68" text-anchor="middle" font-family="Geist, system-ui, sans-serif" font-weight="800" font-size="36" fill="url(#logoGrad)" letter-spacing="-2">A</text>
+      </g>
+    </>
+  ) : (
+    <text x="60" y="68" text-anchor="middle" font-family="Geist, system-ui, sans-serif" font-weight="800" font-size="36" fill="url(#logoGrad)" letter-spacing="-2">PA</text>
+  )}
 </svg>
-`;
----
-
-<div class="logo-wrap {className}" set:html={logoSvg} />
