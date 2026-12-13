@@ -1,0 +1,33 @@
+---
+interface Props {
+  href?: string;
+  variant?: 'light' | 'ghost';
+  size?: 'default' | 'big';
+  magnetic?: boolean;
+  children: any;
+  target?: string;
+  rel?: string;
+  class?: string;
+}
+
+const { href, variant = 'ghost', size = 'default', magnetic = false, children, target, rel, class: className = '' } = Astro.props;
+const isLink = !!href;
+const Tag = isLink ? 'a' : 'button';
+const magneticClass = magnetic ? 'magnetic' : '';
+const variantClass = variant === 'light' ? 'btn--light' : 'btn--ghost';
+const sizeClass = size === 'big' ? 'btn--big' : '';
+---
+
+<Tag
+  href={href}
+  target={target}
+  rel={rel}
+  class="btn {variantClass} {sizeClass} {magneticClass} {className}"
+  {...(isLink ? {} : { type: 'button' })}
+>
+  <slot />
+</Tag>
+
+<style>
+  /* Magnetic effect handled by client-side JS */
+</style>

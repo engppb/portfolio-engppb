@@ -1,16 +1,31 @@
 ---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/sections/Hero.astro';
+import Ribbon from '../components/sections/Ribbon.astro';
+import ProjectWall from '../components/sections/ProjectWall.astro';
+import ClientRows from '../components/sections/ClientRows.astro';
+import LabAccordion from '../components/sections/LabAccordion.astro';
+import Pricing from '../components/sections/Pricing.astro';
+import About from '../components/sections/About.astro';
+import Social from '../components/sections/Social.astro';
+import Contact from '../components/sections/Contact.astro';
+import { ui, getLocaleFromUrl, type Locale } from '../data/i18n';
+
+const locale = getLocaleFromUrl(Astro.url);
+const t = ui[locale];
+
+const pageTitle = 'EngPPB | Desenvolvedor Web Full-stack · Sites que parecem sua marca';
+const pageDesc = 'Crio sites que parecem a sua marca e trabalham para o seu negócio. Engenheiro + Dev. Astro, React, Vue, GSAP, Tailwind. Disponível para projetos.';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title={pageTitle} description={pageDesc} locale={locale}>
+  <Hero t={t} />
+  <Ribbon />
+  <ProjectWall t={t} featuredOnly={true} />
+  <ClientRows t={t} />
+  <LabAccordion t={t} />
+  <Pricing t={t} />
+  <About t={t} />
+  <Social t={t} />
+  <Contact t={t} />
+</Layout>

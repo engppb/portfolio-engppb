@@ -1,0 +1,257 @@
+---
+import Icon from '../ui/Icon.astro';
+import MagneticButton from '../ui/MagneticButton.astro';
+
+interface Props {
+  t: any;
+}
+
+const { t } = Astro.props;
+
+const reels = [
+  { id: 1, thumb: '/images/reels/reel-1.webp', url: 'https://instagram.com/reel/...', label: 'Bastidores: Animação Hero' },
+  { id: 2, thumb: '/images/reels/reel-2.webp', url: 'https://instagram.com/reel/...', label: 'Case: Site para Restaurante' },
+  { id: 3, thumb: '/images/reels/reel-3.webp', url: 'https://instagram.com/reel/...', label: 'Como trabalho: Design → Code' },
+];
+---
+
+<section class="social2" id="redes" aria-labelledby="social-title">
+  <div class="container">
+    <div class="social2__in">
+      <div class="social2__text">
+        <a class="social2__who reveal" href="https://instagram.com/engppb" target="_blank" rel="noopener" aria-label="Instagram @engppb">
+          <span class="social2__avatar">
+            <img src="/images/avatar-redes.webp" alt="" width="400" height="400" loading="lazy" />
+          </span>
+          <span>
+            <b>@engppb</b>
+            <small>Instagram · TikTok</small>
+          </span>
+        </a>
+
+        <h2 id="social-title" class="social2__title reveal" data-split>
+          {t.social.title[0]}<br>
+          {t.social.title[1]}
+        </h2>
+
+        <p class="social2__p reveal">{t.social.p}</p>
+
+        <div class="social2__btns reveal">
+          <MagneticButton href="https://instagram.com/engppb" target="_blank" rel="noopener" variant="ghost" class="sbtn sbtn--ig">
+            <Icon name="instagram" size={18} ariaHidden={true} />
+            <span>Instagram</span>
+          </MagneticButton>
+          <MagneticButton href="https://tiktok.com/@engppb" target="_blank" rel="noopener" variant="ghost" class="sbtn sbtn--tt">
+            <Icon name="tiktok" size={18} ariaHidden={true} />
+            <span>TikTok</span>
+          </MagneticButton>
+        </div>
+      </div>
+
+      <div class="reels" role="list" aria-label="Reels recentes">
+        {reels.map((reel, i) => (
+          <a class="reel reveal" href={reel.url} target="_blank" rel="noopener" aria-label={reel.label} data-index={i}>
+            <img src={reel.thumb} alt="" width="720" height="960" loading="lazy" />
+            <span class="reel__badge" aria-hidden="true">
+              <Icon name="play" size={16} />
+              <span>Reel</span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .social2 {
+    background: #0a0c0e;
+  }
+
+  .social2__in {
+    display: grid;
+    grid-template-columns: 420px 1fr;
+    gap: 64px;
+    align-items: start;
+  }
+
+  .social2__who {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    background: #111418;
+    border: 1px solid rgba(225,232,238,0.08);
+    border-radius: 16px;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+
+  .social2__who:hover {
+    border-color: #4fd2ff;
+    transform: translateX(4px);
+  }
+
+  .social2__avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .social2__avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .social2__who b {
+    display: block;
+    font-size: 15px;
+    color: #e8eaed;
+    margin-bottom: 2px;
+  }
+
+  .social2__who small {
+    font-size: 12px;
+    color: #7a8490;
+  }
+
+  .social2__title {
+    font-family: 'Geist', system-ui, sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+    line-height: 1.15;
+    color: #e8eaed;
+    margin: 24px 0;
+  }
+
+  .social2__p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #a0a8b0;
+    max-width: 480px;
+    margin-bottom: 24px;
+  }
+
+  .social2__btns {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .sbtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    font-size: 13px;
+    font-weight: 500;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+
+  .sbtn--ig:hover {
+    border-color: #E1306C;
+    color: #E1306C;
+  }
+
+  .sbtn--tt:hover {
+    border-color: #000;
+    color: #fff;
+    background: #000;
+  }
+
+  .reels {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .reel {
+    position: relative;
+    aspect-ratio: 3/4;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #111418;
+    text-decoration: none;
+  }
+
+  .reel img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s, filter 0.6s;
+  }
+
+  .reel:hover img {
+    transform: scale(1.05);
+    filter: brightness(0.8);
+  }
+
+  .reel__badge {
+    position: absolute;
+    bottom: 16px;
+    left: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    background: rgba(10, 12, 14, 0.9);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(225,232,238,0.1);
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #e8eaed;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: all 0.3s;
+  }
+
+  .reel:hover .reel__badge {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reel__badge svg {
+    color: #4fd2ff;
+  }
+
+  @media (max-width: 1024px) {
+    .social2__in {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .social2__text {
+      max-width: 520px;
+    }
+
+    .reels {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .reels {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .reels {
+      grid-template-columns: 1fr;
+    }
+
+    .social2__btns {
+      flex-direction: column;
+    }
+
+    .sbtn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+</style>

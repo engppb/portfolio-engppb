@@ -1,0 +1,277 @@
+---
+import { projects, getFeaturedProjects } from '../../data/projects';
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  t: any;
+  featuredOnly?: boolean;
+}
+
+const { t, featuredOnly = true } = Astro.props;
+const list = featuredOnly ? getFeaturedProjects() : projects;
+---
+
+<section class="sec" id="projetos" aria-labelledby="proj-title">
+  <div class="container">
+    <div class="sec__head">
+      <h2 id="proj-title" class="sec__title">
+        {t.projects.title}
+        <sup>{list.length} {t.projects.count}</sup>
+      </h2>
+      <p class="sec__lead">{t.projects.lead}</p>
+    </div>
+
+    <div class="wall" id="wall" role="list">
+      {list.map((project, i) => (
+        <article
+          class="tile reveal"
+          role="listitem"
+          style="--brand: {project.color}; --ink: {project.color.startsWith('#F') || project.color.startsWith('#E') || project.color.startsWith('#C') ? 'dark' : 'light'};"
+          data-index={i}
+        >
+          <span class="tile__fill" aria-hidden="true"></span>
+
+          <div class="tile__top">
+            <span class="tile__kind">{project.category}</span>
+            <span class="tile__status">
+              {project.demo && <span class="demo-badge">{project.inProduction ? 'Demo web' : 'Em produção'}</span>}
+              {!project.demo && <span>Projeto próprio</span>}
+            </span>
+          </div>
+
+          <div class="tile__logos" aria-hidden="true">
+            <img
+              class="tile__logo tile__logo--mono"
+              src={project.logo}
+              alt=""
+              loading="lazy"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+            />
+            <img
+              class="tile__logo tile__logo--color"
+              src={project.logo}
+              alt=""
+              loading="lazy"
+              style="display:none;"
+            />
+            <span class="tile__fallback" style="display:none; color:var(--brand); font-weight:700; font-size:14px; text-transform:uppercase; letter-spacing:0.06em;">
+              {project.name}
+            </span>
+          </div>
+
+          <span class="tile__name">{project.name}</span>
+
+          <a class="tile__cta" href={project.url === '#' ? 'javascript:void(0)' : project.url} target={project.url === '#' ? '_self' : '_blank'} rel={project.url === '#' ? '' : 'noopener'} aria-label={`Ver projeto ${project.name}`}>
+            <span>{t.projects.lead.split('.')[0]}</span>
+            <Icon name="arrow-right" size={18} ariaHidden={true} />
+          </a>
+
+          <div class="tile__tags" aria-hidden="true">
+            {project.tags.slice(0, 4).map(tag => (
+              <span class="tile__tag">{tag}</span>
+            ))}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .wall {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+  }
+
+  .tile {
+    position: relative;
+    aspect-ratio: 4/3;
+    border-radius: 16px;
+    border: 1px solid rgba(225,232,238,0.08);
+    background: #111418;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+  }
+
+  .tile:hover {
+    border-color: var(--brand);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px -12px rgba(0,0,0,0.4), 0 0 0 1px var(--brand);
+  }
+
+  .tile:focus-within {
+    outline: 2px solid #4fd2ff;
+    outline-offset: 2px;
+  }
+
+  .tile__fill {
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .tile__top {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .tile__kind {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #7a8490;
+  }
+
+  .tile__status {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #4fd2ff;
+  }
+
+  .demo-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    background: rgba(79,210,255,0.12);
+    border: 1px solid rgba(79,210,255,0.24);
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 600;
+    color: #4fd2ff;
+  }
+
+  .tile__logos {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100px;
+    margin: 16px 0;
+  }
+
+  .tile__logo {
+    max-width: 180px;
+    max-height: 90px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3));
+    transition: transform 0.4s, filter 0.4s;
+  }
+
+  .tile:hover .tile__logo {
+    transform: scale(1.05);
+    filter: drop-shadow(0 8px 24px rgba(0,0,0,0.4));
+  }
+
+  .tile__logo--mono {
+    filter: grayscale(1) brightness(1.2) drop-shadow(0 4px 12px rgba(0,0,0,0.3));
+  }
+
+  .tile:hover .tile__logo--mono {
+    filter: grayscale(0) brightness(1) drop-shadow(0 8px 24px rgba(0,0,0,0.4));
+  }
+
+  .tile__fallback {
+    text-align: center;
+    padding: 0 16px;
+  }
+
+  .tile__name {
+    position: relative;
+    z-index: 1;
+    font-family: 'Geist', system-ui, sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    color: #e8eaed;
+    margin-bottom: 8px;
+  }
+
+  .tile__cta {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--brand);
+    padding: 8px 0;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s, gap 0.2s;
+    width: fit-content;
+  }
+
+  .tile__cta:hover {
+    border-color: var(--brand);
+    gap: 12px;
+  }
+
+  .tile__tags {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(225,232,238,0.06);
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.3s, transform 0.3s;
+  }
+
+  .tile:hover .tile__tags {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .tile__tag {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #7a8490;
+    background: rgba(225,232,238,0.04);
+    border: 1px solid rgba(225,232,238,0.06);
+    padding: 4px 10px;
+    border-radius: 4px;
+    transition: all 0.2s;
+  }
+
+  .tile:hover .tile__tag {
+    color: var(--brand);
+    border-color: var(--brand);
+    background: rgba(79,210,255,0.08);
+  }
+
+  @media (max-width: 640px) {
+    .wall {
+      grid-template-columns: 1fr;
+    }
+
+    .tile {
+      aspect-ratio: auto;
+      min-height: 380px;
+    }
+  }
+</style>

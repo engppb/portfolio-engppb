@@ -1,0 +1,449 @@
+---
+import MagneticButton from '../ui/MagneticButton.astro';
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  t: any;
+}
+
+const { t } = Astro.props;
+
+const plans = [
+  {
+    id: 'identidade',
+    name: t.prices.p1,
+    desc: t.prices.p1d,
+    price: 'USD 390',
+    popular: false,
+    allFrom: null,
+    features: [
+      { key: 'identidade', label: t.prices.f.identidade },
+      { key: 'seções', label: t.prices.f.seções },
+      { key: 'carta', label: t.prices.f.carta },
+      { key: 'whatsapp', label: t.prices.f.whatsapp },
+      { key: 'domínio', label: t.prices.f.domínio },
+    ],
+    ctaText: t.prices.want,
+    ctaVariant: 'ghost',
+  },
+  {
+    id: 'funcional',
+    name: t.prices.p2,
+    desc: t.prices.p2d,
+    price: 'USD 690',
+    popular: true,
+    allFrom: t.prices.allP1,
+    features: [
+      { key: 'reservas', label: t.prices.f.reservas },
+      { key: 'pedidos', label: t.prices.f.pedidos },
+      { key: 'painel', label: t.prices.f.painel },
+      { key: 'aviso', label: t.prices.f.aviso },
+    ],
+    ctaText: t.prices.want,
+    ctaVariant: 'light',
+  },
+  {
+    id: 'completa',
+    name: t.prices.p3,
+    desc: t.prices.p3d,
+    price: 'USD 990',
+    popular: false,
+    allFrom: t.prices.allP2,
+    features: [
+      { key: 'ambos', label: t.prices.f.ambos },
+      { key: 'editavel', label: t.prices.f.editavel },
+      { key: 'qr', label: t.prices.f.qr },
+      { key: 'imprimivel', label: t.prices.f.imprimivel },
+      { key: 'admin', label: t.prices.f.admin },
+      { key: 'produtos', label: t.prices.f.produtos },
+    ],
+    ctaText: t.prices.want,
+    ctaVariant: 'ghost',
+  },
+];
+---
+
+<div class="prices-band" id="precos">
+  <section class="sec prices" aria-labelledby="prices-title">
+    <div class="container">
+      <div class="sec__head">
+        <h2 id="prices-title" class="sec__title">{t.prices.title}</h2>
+        <p class="sec__lead">{t.prices.lead}</p>
+      </div>
+
+      <p class="prices__hint">{t.prices.hint}</p>
+
+      <div class="plans">
+        {plans.map((plan, i) => (
+          <article class="plan reveal {plan.popular ? 'plan--pop' : ''}" data-index={i}>
+            {plan.popular && <span class="plan__badge">{t.prices.popular}</span>}
+
+            <div class="plan__head">
+              <h3 class="plan__name">{plan.name}</h3>
+              <p class="plan__desc">{plan.desc}</p>
+            </div>
+
+            <div class="plan__price">
+              <small>{t.prices.from}</small>
+              <b>{plan.price}</b>
+            </div>
+
+            <div class="plan__features">
+              {plan.allFrom && (
+                <div class="plan__all">
+                  <Icon name="check" size={16} ariaHidden={true} />
+                  <span>{plan.allFrom}</span>
+                </div>
+              )}
+
+              <ul class="feats">
+                {plan.features.map(feat => (
+                  <li class="feat" data-pv={feat.key}>
+                    <button type="button" class="feat__btn" aria-label={`Ver detalhe: ${feat.label}`}>
+                      <Icon name="check" size={16} ariaHidden={true} />
+                      <span>{feat.label}</span>
+                      <Icon name="eye" size={16} class="feat__eye" ariaHidden={true} />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <MagneticButton
+              href="https://wa.me/5581981448976"
+              target="_blank"
+              rel="noopener"
+              variant={plan.ctaVariant}
+              size="default"
+              class="plan__cta"
+            >
+              {plan.ctaText}
+            </MagneticButton>
+          </article>
+        ))}
+      </div>
+
+      <div class="pitch reveal">
+        <p class="pitch__slogan">
+          <span>{t.prices.slogan1}</span>
+          <em>{t.prices.slogan2}</em>
+        </p>
+        <ul class="pitch__vs" aria-label="Comparação">
+          <li><s>{t.prices.c1}</s><small>{t.prices.c1v}</small></li>
+          <li><s>{t.prices.c2}</s><small>{t.prices.c2v}</small></li>
+          <li><s>{t.prices.c3}</s><small>{t.prices.c3v}</small></li>
+        </ul>
+        <div class="pitch__once">
+          <b>{t.prices.once}</b>
+          <small>{t.prices.onceTxt}</small>
+        </div>
+      </div>
+
+      <div class="notes">
+        <div class="reveal"><b>{t.prices.n1}</b><p>{t.prices.n1d}</p></div>
+        <div class="reveal"><b>{t.prices.n2}</b><p>{t.prices.n2d}</p></div>
+        <div class="reveal"><b>{t.prices.n3}</b><p>{t.prices.n3d}</p></div>
+      </div>
+
+      <p class="prices__foot">{t.prices.foot}</p>
+    </div>
+  </section>
+</div>
+
+<style>
+  .prices-band {
+    background: #0f1418;
+    border-top: 1px solid rgba(225,232,238,0.04);
+    border-bottom: 1px solid rgba(225,232,238,0.04);
+  }
+
+  .plans {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 48px;
+  }
+
+  .plan {
+    position: relative;
+    padding: 32px;
+    background: #111418;
+    border: 1px solid rgba(225,232,238,0.08);
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+  }
+
+  .plan:hover {
+    border-color: rgba(79,210,255,0.3);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px -12px rgba(0,0,0,0.4);
+  }
+
+  .plan--pop {
+    border-color: #4fd2ff;
+    box-shadow: 0 0 0 1px #4fd2ff, 0 20px 40px -12px rgba(79,210,255,0.15);
+  }
+
+  .plan--pop:hover {
+    box-shadow: 0 0 0 1px #4fd2ff, 0 20px 40px -12px rgba(79,210,255,0.25);
+  }
+
+  .plan__badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 4px 16px;
+    background: #4fd2ff;
+    color: #0a0c0e;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+
+  .plan__head {
+    margin-bottom: 24px;
+  }
+
+  .plan__name {
+    font-family: 'Geist', system-ui, sans-serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: #e8eaed;
+    margin-bottom: 8px;
+  }
+
+  .plan__desc {
+    font-size: 14px;
+    color: #7a8490;
+    line-height: 1.6;
+  }
+
+  .plan__price {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    margin-bottom: 24px;
+  }
+
+  .plan__price small {
+    font-size: 13px;
+    color: #7a8490;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .plan__price b {
+    font-family: 'Geist', system-ui, sans-serif;
+    font-weight: 700;
+    font-size: 2.5rem;
+    color: #e8eaed;
+    line-height: 1;
+  }
+
+  .plan__all {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    background: rgba(79,210,255,0.06);
+    border: 1px solid rgba(79,210,255,0.12);
+    border-radius: 10px;
+    margin-bottom: 16px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #4fd2ff;
+  }
+
+  .plan__all svg {
+    flex-shrink: 0;
+  }
+
+  .feats {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 24px;
+    flex: 1;
+  }
+
+  .feat__btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    text-align: left;
+    padding: 12px 16px;
+    background: rgba(225,232,238,0.03);
+    border: 1px solid rgba(225,232,238,0.06);
+    border-radius: 10px;
+    font-size: 13px;
+    color: #c2ccd4;
+    transition: all 0.2s;
+  }
+
+  .feat__btn:hover {
+    background: rgba(79,210,255,0.06);
+    border-color: rgba(79,210,255,0.2);
+    color: #e8eaed;
+  }
+
+  .feat__btn:focus-visible {
+    outline: 2px solid #4fd2ff;
+    outline-offset: 2px;
+  }
+
+  .feat__btn svg:first-child {
+    color: #4fd2ff;
+    flex-shrink: 0;
+  }
+
+  .feat__eye {
+    color: #4fd2ff;
+    opacity: 0;
+  }
+
+  .feat__btn:hover .feat__eye {
+    opacity: 1;
+  }
+
+  .plan__cta {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .pitch {
+    text-align: center;
+    padding: 40px 24px;
+    background: #111418;
+    border: 1px solid rgba(225,232,238,0.08);
+    border-radius: 16px;
+    margin-bottom: 32px;
+  }
+
+  .pitch__slogan {
+    font-family: 'Geist', system-ui, sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    line-height: 1.2;
+    color: #e8eaed;
+    margin-bottom: 24px;
+  }
+
+  .pitch__slogan em {
+    font-style: italic;
+    color: #4fd2ff;
+  }
+
+  .pitch__vs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-bottom: 24px;
+    list-style: none;
+  }
+
+  .pitch__vs li {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 14px;
+    color: #7a8490;
+  }
+
+  .pitch__vs s {
+    text-decoration: line-through;
+    color: #5a626b;
+  }
+
+  .pitch__vs small {
+    font-size: 12px;
+    color: #5a626b;
+  }
+
+  .pitch__once {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .pitch__once b {
+    font-family: 'Geist', system-ui, sans-serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: #4fd2ff;
+  }
+
+  .pitch__once small {
+    font-size: 13px;
+    color: #7a8490;
+  }
+
+  .notes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .notes > div {
+    padding: 20px;
+    background: #111418;
+    border: 1px solid rgba(225,232,238,0.06);
+    border-radius: 12px;
+  }
+
+  .notes b {
+    display: block;
+    font-family: 'Geist', system-ui, sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    color: #e8eaed;
+    margin-bottom: 8px;
+  }
+
+  .notes p {
+    font-size: 13px;
+    color: #7a8490;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .prices__foot {
+    margin-top: 32px;
+    text-align: center;
+    font-size: 12px;
+    color: #5a626b;
+  }
+
+  @media (max-width: 1024px) {
+    .plans {
+      grid-template-columns: 1fr;
+      max-width: 480px;
+      margin: 0 auto 48px;
+    }
+
+    .notes {
+      grid-template-columns: 1fr;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+  }
+</style>
+
+<script>
+  // Feature preview on hover/focus - could be enhanced with tooltip
+  document.querySelectorAll('.feat__btn').forEach(btn => {
+    btn.addEventListener('mouseenter', () => {
+      btn.querySelector('.feat__eye')?.classList.add('visible');
+    });
+    btn.addEventListener('mouseleave', () => {
+      btn.querySelector('.feat__eye')?.classList.remove('visible');
+    });
+  });
+</script>

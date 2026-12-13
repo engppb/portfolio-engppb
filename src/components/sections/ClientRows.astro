@@ -1,0 +1,175 @@
+---
+import { projects } from '../../data/projects';
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  t: any;
+}
+
+const { t } = Astro.props;
+const clients = projects.filter(p => !p.featured && !p.demo);
+---
+
+<section class="sec sec--list" id="clientes" aria-labelledby="cli-title">
+  <div class="container">
+    <div class="sec__head">
+      <h2 id="cli-title" class="sec__title">
+        {t.clients.title}
+        <sup>{clients.length}</sup>
+      </h2>
+      <p class="sec__lead">{t.clients.lead}</p>
+    </div>
+
+    <ul class="rows" id="clients" role="list">
+      {clients.map((project, i) => (
+        <li class="row reveal" data-index={i}>
+          <a class="row__link" href={project.url === '#' ? 'javascript:void(0)' : project.url} target={project.url === '#' ? '_self' : '_blank'} rel={project.url === '#' ? '' : 'noopener'} aria-label={project.name} style="--brand: {project.color};">
+            <span class="row__logo" aria-hidden="true">
+              <img src={project.logo} alt="" loading="lazy" width="48" height="48" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <span class="row__fallback" style="display:none; color:var(--brand); font-weight:700; font-size:14px;">{project.name}</span>
+            </span>
+            <span class="row__name">{project.name}</span>
+            <span class="row__kind">{project.category}</span>
+            <span class="row__status">{project.inProduction ? 'Cliente · Em produção' : 'Cliente'}</span>
+            <span class="row__arrow" aria-hidden="true">
+              <Icon name="arrow-right" size={18} />
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .sec--list {
+    background: #0f1418;
+    border-top: 1px solid rgba(225,232,238,0.04);
+    border-bottom: 1px solid rgba(225,232,238,0.04);
+  }
+
+  .rows {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .row {
+    border-bottom: 1px solid rgba(225,232,238,0.04);
+  }
+
+  .row:last-child {
+    border-bottom: none;
+  }
+
+  .row__link {
+    display: grid;
+    grid-template-columns: 56px 1fr auto auto 48px;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 0;
+    transition: background 0.2s;
+  }
+
+  .row__link:hover {
+    background: rgba(225,232,238,0.02);
+  }
+
+  .row__logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    background: rgba(225,232,238,0.04);
+    border: 1px solid rgba(225,232,238,0.06);
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .row__logo img {
+    max-width: 32px;
+    max-height: 32px;
+    object-fit: contain;
+    transition: transform 0.3s;
+  }
+
+  .row__link:hover .row__logo img {
+    transform: scale(1.1);
+  }
+
+  .row__fallback {
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: 11px;
+  }
+
+  .row__name {
+    font-family: 'Geist', system-ui, sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    color: #e8eaed;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .row__kind {
+    font-size: 13px;
+    color: #7a8490;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 280px;
+  }
+
+  .row__status {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #4fd2ff;
+    background: rgba(79,210,255,0.08);
+    padding: 4px 10px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
+  .row__arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(225,232,238,0.04);
+    border: 1px solid rgba(225,232,238,0.06);
+    color: #7a8490;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+
+  .row__link:hover .row__arrow {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #0a0c0e;
+    transform: translateX(4px);
+  }
+
+  @media (max-width: 768px) {
+    .row__link {
+      grid-template-columns: 48px 1fr 40px;
+      grid-template-areas:
+        "logo name arrow"
+        "logo kind arrow";
+      gap: 12px;
+    }
+
+    .row__name { grid-area: name; }
+    .row__kind { grid-area: kind; font-size: 12px; max-width: none; }
+    .row__status { grid-area: arrow; justify-self: start; }
+    .row__arrow { grid-area: arrow; }
+  }
+</style>

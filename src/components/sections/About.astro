@@ -1,0 +1,326 @@
+---
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  t: any;
+}
+
+const { t } = Astro.props;
+
+const tags = [
+  { icon: 'code', label: t.about.edu },
+  { icon: 'sparkles', label: 'Full-stack: Astro, React, Vue, Node, GSAP, Tailwind' },
+  { icon: 'rocket', label: 'Deploy: Vercel, Netlify, AWS, Docker' },
+];
+
+const stats = [
+  { value: '8+', label: t.about.s1 },
+  { value: '30+', label: t.about.s2 },
+  { value: '3', label: t.about.s3 },
+  { value: 'PT/EN/ES', label: t.about.s4 },
+];
+---
+
+<section class="sec about2" id="sobre" aria-labelledby="about-title">
+  <div class="container">
+    <div class="about2__grid">
+      <div class="about2__photo reveal">
+        <div class="about2__frame">
+          <img src="/images/avatar.webp" alt="EngPPB - Desenvolvedor Web" width="400" height="400" loading="lazy" />
+        </div>
+        <span class="about2__tag about2__tag--1">
+          <Icon name="code" size={16} ariaHidden={true} />
+          <span>Engenheiro Mecânico + SST</span>
+        </span>
+        <span class="about2__tag about2__tag--2">
+          <Icon name="sparkles" size={16} ariaHidden={true} />
+          <span>Full-stack Developer</span>
+        </span>
+        <span class="about2__tag about2__tag--3">
+          <Icon name="map-pin" size={16} ariaHidden={true} />
+          <span>Recife, PE · Brasil</span>
+        </span>
+      </div>
+
+      <div class="about2__main">
+        <h2 id="about-title" class="sec__title reveal">{t.about.title}</h2>
+
+        <p class="about2__big reveal" data-split>
+          {t.about.big[0]}<br>
+          {t.about.big[1]}<br>
+          {t.about.big[2]}
+        </p>
+
+        <p class="about2__p reveal">{t.about.p2}</p>
+
+        <ul class="tags" role="list">
+          {tags.map((tag, i) => (
+            <li class="tag reveal" data-index={i}>
+              <Icon name={tag.icon} size={18} ariaHidden={true} />
+              <span>{tag.label}</span>
+            </li>
+          ))}
+        </ul>
+
+        <ul class="stats" role="list">
+          {stats.map((stat, i) => (
+            <li class="reveal" data-index={i}>
+              <b>{stat.value}</b>
+              <span>{stat.label}</span>
+            </li>
+          ))}
+        </ul>
+
+        <div class="about2__foot reveal">
+          <span class="about2__edu">{t.about.edu}</span>
+          <a class="link-arrow" href="/cv/EngPPB-CV.pdf" target="_blank" rel="noopener">
+            <span>{t.about.cv}</span>
+            <Icon name="external-link" size={18} ariaHidden={true} />
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about2 {
+    background: #0a0c0e;
+  }
+
+  .about2__grid {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 64px;
+    align-items: start;
+  }
+
+  .about2__photo {
+    position: sticky;
+    top: 120px;
+  }
+
+  .about2__frame {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #111418;
+    border: 1px solid rgba(225,232,238,0.08);
+  }
+
+  .about2__frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s, filter 0.6s;
+  }
+
+  .about2__photo:hover .about2__frame img {
+    transform: scale(1.03);
+    filter: brightness(1.05);
+  }
+
+  .about2__tag {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    background: rgba(17, 20, 24, 0.95);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(225,232,238,0.1);
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #c2ccd4;
+    white-space: nowrap;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    transition: all 0.3s;
+  }
+
+  .about2__tag:hover {
+    border-color: #4fd2ff;
+    color: #4fd2ff;
+  }
+
+  .about2__tag svg {
+    color: #4fd2ff;
+    flex-shrink: 0;
+  }
+
+  .about2__tag--1 { bottom: 80px; right: -40px; }
+  .about2__tag--2 { bottom: 10px; left: -50px; }
+  .about2__tag--3 { top: 50%; right: -70px; transform: translateY(-50%); }
+
+  @media (max-width: 1024px) {
+    .about2__tag--1 { bottom: 80px; right: -20px; }
+    .about2__tag--2 { bottom: 10px; left: -20px; }
+    .about2__tag--3 { top: 50%; right: -20px; }
+  }
+
+  .about2__main {
+    max-width: 720px;
+  }
+
+  .about2__big {
+    font-family: 'Geist', system-ui, sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+    line-height: 1.15;
+    color: #e8eaed;
+    margin-bottom: 24px;
+  }
+
+  .about2__p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #a0a8b0;
+    max-width: 580px;
+    margin-bottom: 32px;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 32px;
+    list-style: none;
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    background: #111418;
+    border: 1px solid rgba(225,232,238,0.08);
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #c2ccd4;
+    transition: all 0.2s;
+  }
+
+  .tag:hover {
+    border-color: #4fd2ff;
+    color: #4fd2ff;
+  }
+
+  .tag svg {
+    color: #4fd2ff;
+    flex-shrink: 0;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin: 32px 0;
+    list-style: none;
+  }
+
+  .stats li {
+    padding: 20px;
+    background: #111418;
+    border: 1px solid rgba(225,232,238,0.06);
+    border-radius: 12px;
+    text-align: center;
+  }
+
+  .stats b {
+    display: block;
+    font-family: 'Geist', system-ui, sans-serif;
+    font-weight: 700;
+    font-size: 2.5rem;
+    color: #4fd2ff;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stats span {
+    font-size: 13px;
+    color: #7a8490;
+  }
+
+  .about2__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(225,232,238,0.06);
+    flex-wrap: wrap;
+  }
+
+  .about2__edu {
+    font-size: 13px;
+    color: #7a8490;
+    font-style: italic;
+  }
+
+  .link-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #4fd2ff;
+    transition: gap 0.2s;
+  }
+
+  .link-arrow:hover {
+    gap: 12px;
+  }
+
+  .link-arrow svg {
+    flex-shrink: 0;
+    transition: transform 0.2s;
+  }
+
+  .link-arrow:hover svg {
+    transform: translateX(2px);
+  }
+
+  @media (max-width: 1024px) {
+    .about2__grid {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .about2__photo {
+      position: static;
+      max-width: 380px;
+      margin: 0 auto;
+    }
+
+    .about2__tag {
+      position: static;
+      margin: 8px auto;
+    }
+
+    .about2__tag--1,
+    .about2__tag--2,
+    .about2__tag--3 {
+      position: static;
+      transform: none;
+      display: inline-flex;
+    }
+
+    .stats {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .stats {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stats b {
+      font-size: 2rem;
+    }
+  }
+</style>

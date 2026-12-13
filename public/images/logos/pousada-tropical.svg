@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 80" fill="none">
+  <rect width="200" height="80" fill="#1A8C6E" rx="8"/>
+  <text x="100" y="50" font-family="system-ui, sans-serif" font-weight="700" font-size="20" fill="white" text-anchor="middle" letter-spacing="1">POUSADA</text>
+  <text x="100" y="70" font-family="system-ui, sans-serif" font-weight="500" font-size="16" fill="white" text-anchor="middle">TROPICAL</text>
+</svg>

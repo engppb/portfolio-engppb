@@ -1,0 +1,161 @@
+---
+import '../styles/global.css';
+import Intro from '../components/sections/Intro.astro';
+import Header from '../components/sections/Header.astro';
+import { ui, type Locale, getLocaleFromUrl } from '../data/i18n';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  locale?: Locale;
+}
+
+const {
+  title = 'EngPPB | Desenvolvedor Web Full-stack',
+  description = 'Crio sites que parecem a sua marca e trabalham para o seu negócio. Engenheiro + Dev. Astro, React, Vue, GSAP, Tailwind.',
+  ogImage = '/images/og.webp',
+  locale: propLocale,
+} = Astro.props;
+
+const locale = propLocale || getLocaleFromUrl(Astro.url);
+const t = ui[locale];
+const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
+---
+
+<!doctype html>
+<html lang={locale} class="intro-on">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="canonical" href={canonicalURL} />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0a0c0e" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(ogImage, Astro.site).toString()} />
+    <meta property="og:site_name" content="EngPPB" />
+    <meta property="og:locale" content={locale === 'pt' ? 'pt_BR' : locale === 'en' ? 'en_US' : 'es_ES'} />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={new URL(ogImage, Astro.site).toString()} />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'Person',
+          '@id': `${canonicalURL}#person`,
+          name: 'EngPPB',
+          givenName: 'Engenheiro',
+          familyName: 'Developer',
+          jobTitle: 'Desenvolvedor Web Full-stack',
+          description: 'Engenheiro Mecânico e de Segurança do Trabalho + Desenvolvedor Web. Crio sites que parecem a sua marca e trabalham para o seu negócio.',
+          url: canonicalURL,
+          image: new URL('/images/avatar-redes.webp', Astro.site).toString(),
+          email: 'mailto:engppb@icloud.com',
+          telephone: '+55-81-98144-8976',
+          address: { '@type': 'PostalAddress', addressLocality: 'Recife', addressRegion: 'PE', addressCountry: 'BR' },
+          knowsLanguage: ['pt-BR', 'en-US', 'es-ES'],
+          knowsAbout: ['Desenvolvimento Web', 'Astro', 'React', 'Vue', 'Node.js', 'GSAP', 'Tailwind CSS', 'Engenharia Mecânica', 'Segurança do Trabalho'],
+          sameAs: [
+            'https://instagram.com/engppb',
+            'https://tiktok.com/@engppb',
+            'https://github.com/engppb',
+            'https://linkedin.com/in/engppb',
+          ],
+        },
+        {
+          '@type': 'ProfessionalService',
+          '@id': `${canonicalURL}#service`,
+          name: 'EngPPB · Desenvolvimento Web',
+          url: canonicalURL,
+          image: new URL(ogImage, Astro.site).toString(),
+          telephone: '+55-81-98144-8976',
+          email: 'engppb@icloud.com',
+          priceRange: 'USD 390 - USD 990',
+          currenciesAccepted: 'USD, BRL',
+          areaServed: [{ '@type': 'Country', name: 'Brazil' }, { '@type': 'Country', name: 'Global' }],
+          serviceType: ['Desenvolvimento Web', 'Landing Pages', 'E-commerce', 'Sistemas de Reservas', 'Painéis Admin'],
+          availableLanguage: ['pt-BR', 'en-US', 'es-ES'],
+          hasOfferCatalog: {
+            '@type': 'OfferCatalog',
+            name: 'Planos de Site',
+            itemListElement: [
+              { '@type': 'Offer', name: 'Identidade', description: 'Design sob medida, até 5 seções, catálogo, WhatsApp, domínio próprio.', price: '390', priceCurrency: 'USD' },
+              { '@type': 'Offer', name: 'Funcional', description: 'Tudo do Identidade + reservas online ou pedidos com Mercado Pago + painel.', price: '690', priceCurrency: 'USD' },
+              { '@type': 'Offer', name: 'Completa', description: 'Reservas e pedidos, cardápio editável, QR nas mesas, PDF para impressão, admin próprio, até 40 produtos.', price: '990', priceCurrency: 'USD' },
+            ],
+          },
+        },
+        {
+          '@type': 'WebSite',
+          '@id': `${canonicalURL}#website`,
+          url: canonicalURL,
+          name: 'EngPPB · Portfolio',
+          inLanguage: locale === 'pt' ? 'pt-BR' : locale === 'en' ? 'en-US' : 'es-ES',
+          author: { '@id': `${canonicalURL}#person` },
+        },
+      ],
+    })} />
+  </head>
+  <body>
+    <Intro />
+    <Header locale={locale} t={t} />
+    <main id="top">
+      <slot />
+    </main>
+    <footer class="footer" role="contentinfo">
+      <div class="container">
+        <p class="footer__copy">{t.footer.rights}</p>
+        <p class="footer__made">{t.footer.made}</p>
+      </div>
+    </footer>
+
+    <!-- Client-side hydration entry -->
+    <script type="module" src="/scripts/main.ts"></script>
+  </body>
+</html>
+
+<style>
+  .footer {
+    padding: 32px 24px;
+    background: #080a0c;
+    border-top: 1px solid rgba(225,232,238,0.04);
+    text-align: center;
+  }
+
+  .footer__copy {
+    font-size: 13px;
+    color: #5a626b;
+    margin: 0 0 8px;
+  }
+
+  .footer__made {
+    font-size: 12px;
+    color: #4fd2ff;
+    font-family: 'Geist Mono', monospace;
+    letter-spacing: 0.04em;
+    margin: 0;
+  }
+</style>

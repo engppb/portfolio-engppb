@@ -1,0 +1,248 @@
+---
+import { projects } from '../../data/projects';
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  t: any;
+}
+
+const { t } = Astro.props;
+const labProjects = projects.filter(p => p.demo || p.id === 'lady');
+---
+
+<section class="sec sec--list" id="laboratorio" aria-labelledby="lab-title">
+  <div class="container">
+    <div class="labx" id="laboratorio">
+      <button
+        type="button"
+        class="labx__toggle reveal"
+        id="labx-toggle"
+        aria-expanded="false"
+        aria-controls="labx-body"
+        data-lab-toggle
+      >
+        <span class="labx__title">
+          {t.lab.title}
+          <sup>{labProjects.length}</sup>
+        </span>
+        <span class="labx__lead">{t.lab.lead}</span>
+        <span class="labx__btn">
+          <span class="labx__more">{t.lab.open}</span>
+          <span class="labx__less">{t.lab.close}</span>
+          <Icon name="chevron-down" size={18} class="labx__icon" aria-hidden="true" />
+        </span>
+      </button>
+
+      <div class="labx__body" id="labx-body" inert hidden>
+        <div class="labx__inner">
+          <ul class="rows rows--lab" id="lab" role="list">
+            {labProjects.map((project, i) => (
+              <li class="reveal" data-index={i}>
+                <a class="row" href={project.url === '#' ? 'javascript:void(0)' : project.url} target={project.url === '#' ? '_self' : '_blank'} rel={project.url === '#' ? '' : 'noopener'} aria-label={project.name} style="--brand: {project.color};">
+                  <span class="row__logo" aria-hidden="true">
+                    <img src={project.logo} alt="" loading="lazy" width="48" height="48" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                    <span class="row__fallback" style="display:none; color:var(--brand); font-weight:700; font-size:14px;">{project.name}</span>
+                  </span>
+                  <span class="row__name">
+                    {project.name}
+                    {project.inProduction === false && <em class="wip-badge">Em desenvolvimento</em>}
+                  </span>
+                  <span class="row__kind">{project.category}</span>
+                  <span class="row__status">{project.inProduction ? 'Experimento' : 'Em desenvolvimento'}</span>
+                  <span class="row__arrow" aria-hidden="true">
+                    <Icon name="arrow-right" size={18} />
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .labx {
+    max-width: 800px;
+  }
+
+  .labx__toggle {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    gap: 24px;
+    width: 100%;
+    padding: 24px;
+    background: #111418;
+    border: 1px solid rgba(225,232,238,0.08);
+    border-radius: 16px;
+    text-align: left;
+    transition: border-color 0.3s, background 0.3s;
+  }
+
+  .labx__toggle:hover {
+    border-color: rgba(79,210,255,0.3);
+    background: #151a1f;
+  }
+
+  .labx__toggle:focus-visible {
+    outline: 2px solid #4fd2ff;
+    outline-offset: 2px;
+  }
+
+  .labx__title {
+    font-family: 'Geist', system-ui, sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+    color: #e8eaed;
+    line-height: 1.3;
+  }
+
+  .labx__title sup {
+    font-size: 0.6em;
+    font-weight: 400;
+    color: #4fd2ff;
+    margin-left: 8px;
+  }
+
+  .labx__lead {
+    grid-column: 1 / -1;
+    margin-top: 8px;
+    font-size: 14px;
+    color: #7a8490;
+    line-height: 1.6;
+  }
+
+  .labx__btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #4fd2ff;
+    white-space: nowrap;
+  }
+
+  .labx__icon {
+    transition: transform 0.3s;
+    flex-shrink: 0;
+  }
+
+  .labx__toggle[aria-expanded="true"] .labx__icon {
+    transform: rotate(180deg);
+  }
+
+  .labx__less {
+    display: none;
+  }
+
+  .labx__toggle[aria-expanded="true"] .labx__more {
+    display: none;
+  }
+
+  .labx__toggle[aria-expanded="true"] .labx__less {
+    display: inline;
+  }
+
+  .labx__body {
+    margin-top: 16px;
+    overflow: hidden;
+  }
+
+  .labx__inner {
+    padding: 8px 0;
+  }
+
+  .rows--lab {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .rows--lab .row {
+    border-bottom: 1px solid rgba(225,232,238,0.04);
+  }
+
+  .rows--lab .row:last-child {
+    border-bottom: none;
+  }
+
+  .rows--lab .row__link {
+    grid-template-columns: 56px 1fr auto auto 48px;
+  }
+
+  .wip-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: 8px;
+    padding: 2px 8px;
+    background: rgba(232, 77, 47, 0.12);
+    border: 1px solid rgba(232, 77, 47, 0.24);
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 600;
+    color: #e84d2f;
+    font-style: normal;
+  }
+
+  .wip-badge::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #e84d2f;
+    animation: wip-pulse 1.5s ease-in-out infinite;
+  }
+
+  @keyframes wip-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  @media (max-width: 640px) {
+    .labx__toggle {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .labx__btn {
+      justify-self: start;
+    }
+
+    .rows--lab .row__link {
+      grid-template-columns: 48px 1fr 40px;
+      grid-template-areas:
+        "logo name arrow"
+        "logo kind arrow";
+    }
+
+    .rows--lab .row__name { grid-area: name; }
+    .rows--lab .row__kind { grid-area: kind; }
+    .rows--lab .row__status { grid-area: arrow; justify-self: start; }
+    .rows--lab .row__arrow { grid-area: arrow; }
+  }
+</style>
+
+<script>
+  const toggle = document.getElementById('labx-toggle');
+  const body = document.getElementById('labx-body');
+
+  if (toggle && body) {
+    toggle.addEventListener('click', () => {
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!expanded));
+      body.hidden = expanded;
+      body.inert = expanded;
+      if (!expanded) {
+        // Trigger reveal animations for lab items
+        body.querySelectorAll('.reveal').forEach((el, i) => {
+          setTimeout(() => el.classList.add('is-visible'), i * 80);
+        });
+      }
+    });
+  }
+</script>

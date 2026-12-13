@@ -1,0 +1,126 @@
+---
+import { projects } from '../../data/projects';
+
+interface Props {
+  speed?: number;
+}
+
+const { speed = 30 } = Astro.props;
+
+const logos = projects.map(p => ({
+  id: p.id,
+  name: p.name,
+  logo: p.logo,
+  color: p.color,
+  url: p.url,
+}));
+
+// Duplicar para loop infinito suave
+const allLogos = [...logos, ...logos];
+---
+
+<div class="ribbon-wrap" id="ribbon-wrap" aria-hidden="true">
+  <div class="ribbon-track" id="ribbon-track" style="--speed: {speed}s;">
+    {allLogos.map(item => (
+      <a
+        class="ribbon__item"
+        href={item.url === '#' ? 'javascript:void(0)' : item.url}
+        data-id={item.id}
+        aria-label={item.name}
+        style="--brand: {item.color};"
+        target={item.url === '#' ? '_self' : '_blank'}
+        rel={item.url === '#' ? '' : 'noopener'}
+      >
+        <img
+          src={item.logo}
+          alt=""
+          loading="lazy"
+          width="120"
+          height="60"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        />
+        <span class="ribbon__fallback" style="display:none; color: var(--brand); font-weight:700; font-size:12px; text-transform:uppercase; letter-spacing:0.08em;">
+          {item.name}
+        </span>
+      </a>
+    ))}
+  </div>
+</div>
+
+<style>
+  .ribbon-wrap {
+    position: relative;
+    overflow: hidden;
+    padding: 24px 0;
+    background: linear-gradient(180deg, transparent 0%, rgba(225,232,238,0.02) 50%, transparent 100%);
+    border-top: 1px solid rgba(225,232,238,0.04);
+    border-bottom: 1px solid rgba(225,232,238,0.04);
+  }
+
+  .ribbon-track {
+    display: flex;
+    align-items: center;
+    gap: 48px;
+    width: max-content;
+    animation: ribbon var(--speed, 30s) linear infinite;
+    will-change: transform;
+  }
+
+  .ribbon-wrap:hover .ribbon-track {
+    animation-play-state: paused;
+  }
+
+  .ribbon__item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 140px;
+    height: 80px;
+    padding: 0 16px;
+    filter: grayscale(1) opacity(0.5);
+    transition: filter 0.4s, transform 0.4s, opacity 0.4s;
+    flex-shrink: 0;
+  }
+
+  .ribbon__item:hover {
+    filter: grayscale(0) opacity(1);
+    transform: scale(1.15);
+    z-index: 1;
+  }
+
+  .ribbon__item img {
+    max-width: 100%;
+    max-height: 56px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .ribbon__fallback {
+    white-space: nowrap;
+  }
+
+  @keyframes ribbon {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ribbon-track {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  // Pause on hover / focus for accessibility
+  const wrap = document.getElementById('ribbon-wrap');
+  const track = document.getElementById('ribbon-track');
+
+  if (wrap && track) {
+    wrap.addEventListener('mouseenter', () => track.style.animationPlayState = 'paused');
+    wrap.addEventListener('mouseleave', () => track.style.animationPlayState = 'running');
+    wrap.addEventListener('focusin', () => track.style.animationPlayState = 'paused');
+    wrap.addEventListener('focusout', () => track.style.animationPlayState = 'running');
+  }
+</script>
