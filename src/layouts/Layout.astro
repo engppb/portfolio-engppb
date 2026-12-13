@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import Header from '../components/sections/Header.astro';
+import FloatingSticker from '../components/ui/FloatingSticker.astro';
 
 import { ui, type Locale, getLocaleFromUrl } from '../data/i18n';
 
@@ -123,6 +124,8 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
         <p class="footer__made">{t.footer.made}</p>
       </div>
     </footer>
+
+    <FloatingSticker />
 
     <!-- Client-side hydration entry -->
     <script type="module" src="/scripts/main.js"></script>
