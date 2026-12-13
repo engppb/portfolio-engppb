@@ -204,45 +204,4 @@ const { locale, t } = Astro.props;
   }
 </style>
 
-<script>
-  // Mobile menu toggle
-  const toggle = document.querySelector('[data-mobile-toggle]');
-  const nav = document.querySelector('.hdr__nav');
-  if (toggle && nav) {
-    toggle.addEventListener('click', () => {
-      const open = nav.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', String(open));
-      document.body.style.overflow = open ? 'hidden' : '';
-    });
 
-    // Close on link click
-    nav.querySelectorAll('a').forEach(a => {
-      a.addEventListener('click', () => {
-        nav.classList.remove('open');
-        toggle.setAttribute('aria-expanded', 'false');
-        document.body.style.overflow = '';
-      });
-    });
-  }
-
-  // Header scroll state
-  const header = document.querySelector('.hdr');
-  let lastScroll = 0;
-  window.addEventListener('scroll', () => {
-    const y = window.scrollY;
-    header?.classList.toggle('scrolled', y > 20);
-    lastScroll = y;
-  }, { passive: true });
-
-  // Language switcher (client-side only, updates URL param)
-  document.querySelectorAll('.lang button').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const lang = btn.dataset.lang;
-      const url = new URL(window.location.href);
-      url.searchParams.set('lang', lang);
-      window.history.replaceState({}, '', url);
-      // Reload to apply server-side locale (or use client-side i18n if preferred)
-      window.location.reload();
-    });
-  });
-</script>

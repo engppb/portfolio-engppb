@@ -74,53 +74,54 @@ const plans = [
       <p class="prices__hint">{t.prices.hint}</p>
 
       <div class="plans">
-        {plans.map((plan, i) => (
-          <article class="plan reveal {plan.popular ? 'plan--pop' : ''}" data-index={i}>
-            {plan.popular && <span class="plan__badge">{t.prices.popular}</span>}
+        {plans.map((plan, i) => {
+          const popularClass = plan.popular ? 'plan--pop' : '';
+          return (
+            <article class={`plan reveal ${popularClass}`} data-index={i}>
+              {plan.popular && <span class="plan__badge">{t.prices.popular}</span>}
 
-            <div class="plan__head">
-              <h3 class="plan__name">{plan.name}</h3>
-              <p class="plan__desc">{plan.desc}</p>
-            </div>
+              <div class="plan__head">
+                <h3 class="plan__name">{plan.name}</h3>
+                <p class="plan__desc">{plan.desc}</p>
+              </div>
 
-            <div class="plan__price">
-              <small>{t.prices.from}</small>
-              <b>{plan.price}</b>
-            </div>
+              <div class="plan__price">
+                <small>{t.prices.from}</small>
+                <b>{plan.price}</b>
+              </div>
 
-            <div class="plan__features">
-              {plan.allFrom && (
-                <div class="plan__all">
-                  <Icon name="check" size={16} ariaHidden={true} />
-                  <span>{plan.allFrom}</span>
-                </div>
-              )}
+              <div class="plan__features">
+                {plan.allFrom && (
+                  <div class="plan__all">
+                    <Icon name="check" size={16} ariaHidden={true} />
+                    <span>{plan.allFrom}</span>
+                  </div>
+                )}
 
-              <ul class="feats">
-                {plan.features.map(feat => (
-                  <li class="feat" data-pv={feat.key}>
-                    <button type="button" class="feat__btn" aria-label={`Ver detalhe: ${feat.label}`}>
-                      <Icon name="check" size={16} ariaHidden={true} />
-                      <span>{feat.label}</span>
-                      <Icon name="eye" size={16} class="feat__eye" ariaHidden={true} />
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </div>
+                <ul class="feats">
+                  {plan.features.map(feat => (
+                    <li class="feat" data-pv={feat.key}>
+                      <button type="button" class="feat__btn" aria-label={`Ver detalhe: ${feat.label}`}>
+                        <Icon name="check" size={16} ariaHidden={true} />
+                        <span>{feat.label}</span>
+                        <Icon name="eye" size={16} class="feat__eye" ariaHidden={true} />
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
 
-            <MagneticButton
-              href="https://wa.me/5581981448976"
-              target="_blank"
-              rel="noopener"
-              variant={plan.ctaVariant}
-              size="default"
-              class="plan__cta"
-            >
-              {plan.ctaText}
-            </MagneticButton>
-          </article>
-        ))}
+              <a
+                href="https://wa.me/5581981448976"
+                target="_blank"
+                rel="noopener"
+                class={`btn magnetic ${plan.ctaVariant === 'light' ? 'btn--light' : 'btn--ghost'} plan__cta`}
+              >
+                {plan.ctaText}
+              </a>
+            </article>
+          )
+        })}
       </div>
 
       <div class="pitch reveal">
@@ -436,14 +437,4 @@ const plans = [
   }
 </style>
 
-<script>
-  // Feature preview on hover/focus - could be enhanced with tooltip
-  document.querySelectorAll('.feat__btn').forEach(btn => {
-    btn.addEventListener('mouseenter', () => {
-      btn.querySelector('.feat__eye')?.classList.add('visible');
-    });
-    btn.addEventListener('mouseleave', () => {
-      btn.querySelector('.feat__eye')?.classList.remove('visible');
-    });
-  });
-</script>
+

@@ -36,25 +36,32 @@ const labProjects = projects.filter(p => p.demo || p.id === 'lady');
       <div class="labx__body" id="labx-body" inert hidden>
         <div class="labx__inner">
           <ul class="rows rows--lab" id="lab" role="list">
-            {labProjects.map((project, i) => (
-              <li class="reveal" data-index={i}>
-                <a class="row" href={project.url === '#' ? 'javascript:void(0)' : project.url} target={project.url === '#' ? '_self' : '_blank'} rel={project.url === '#' ? '' : 'noopener'} aria-label={project.name} style="--brand: {project.color};">
-                  <span class="row__logo" aria-hidden="true">
-                    <img src={project.logo} alt="" loading="lazy" width="48" height="48" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-                    <span class="row__fallback" style="display:none; color:var(--brand); font-weight:700; font-size:14px;">{project.name}</span>
-                  </span>
-                  <span class="row__name">
-                    {project.name}
-                    {project.inProduction === false && <em class="wip-badge">Em desenvolvimento</em>}
-                  </span>
-                  <span class="row__kind">{project.category}</span>
-                  <span class="row__status">{project.inProduction ? 'Experimento' : 'Em desenvolvimento'}</span>
-                  <span class="row__arrow" aria-hidden="true">
-                    <Icon name="arrow-right" size={18} />
-                  </span>
-                </a>
-              </li>
-            ))}
+            {labProjects.map((project, i) => {
+              const target = project.url === '#' ? '_self' : '_blank';
+              const rel = project.url === '#' ? '' : 'noopener';
+              const href = project.url === '#' ? 'javascript:void(0)' : project.url;
+              const statusText = project.inProduction ? 'Experimento' : 'Em desenvolvimento';
+              const wip = project.inProduction === false ? <em class="wip-badge">Em desenvolvimento</em> : null;
+              return (
+                <li class="reveal" data-index={i}>
+                  <a class="row" href={href} target={target} rel={rel} aria-label={project.name} style={`--brand: ${project.color};`}>
+                    <span class="row__logo" aria-hidden="true">
+                      <img src={project.logo} alt="" loading="lazy" width="48" height="48" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                      <span class="row__fallback" style="display:none; color:var(--brand); font-weight:700; font-size:14px;">{project.name}</span>
+                    </span>
+                    <span class="row__name">
+                      {project.name}
+                      {wip}
+                    </span>
+                    <span class="row__kind">{project.category}</span>
+                    <span class="row__status">{statusText}</span>
+                    <span class="row__arrow" aria-hidden="true">
+                      <Icon name="arrow-right" size={18} />
+                    </span>
+                  </a>
+                </li>
+              )
+            })}
           </ul>
         </div>
       </div>
@@ -227,22 +234,4 @@ const labProjects = projects.filter(p => p.demo || p.id === 'lady');
   }
 </style>
 
-<script>
-  const toggle = document.getElementById('labx-toggle');
-  const body = document.getElementById('labx-body');
 
-  if (toggle && body) {
-    toggle.addEventListener('click', () => {
-      const expanded = toggle.getAttribute('aria-expanded') === 'true';
-      toggle.setAttribute('aria-expanded', String(!expanded));
-      body.hidden = expanded;
-      body.inert = expanded;
-      if (!expanded) {
-        // Trigger reveal animations for lab items
-        body.querySelectorAll('.reveal').forEach((el, i) => {
-          setTimeout(() => el.classList.add('is-visible'), i * 80);
-        });
-      }
-    });
-  }
-</script>

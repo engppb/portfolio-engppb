@@ -112,15 +112,4 @@ const allLogos = [...logos, ...logos];
   }
 </style>
 
-<script>
-  // Pause on hover / focus for accessibility
-  const wrap = document.getElementById('ribbon-wrap');
-  const track = document.getElementById('ribbon-track');
 
-  if (wrap && track) {
-    wrap.addEventListener('mouseenter', () => track.style.animationPlayState = 'paused');
-    wrap.addEventListener('mouseleave', () => track.style.animationPlayState = 'running');
-    wrap.addEventListener('focusin', () => track.style.animationPlayState = 'paused');
-    wrap.addEventListener('focusout', () => track.style.animationPlayState = 'running');
-  }
-</script>

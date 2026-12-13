@@ -21,22 +21,28 @@ const clients = projects.filter(p => !p.featured && !p.demo);
     </div>
 
     <ul class="rows" id="clients" role="list">
-      {clients.map((project, i) => (
-        <li class="row reveal" data-index={i}>
-          <a class="row__link" href={project.url === '#' ? 'javascript:void(0)' : project.url} target={project.url === '#' ? '_self' : '_blank'} rel={project.url === '#' ? '' : 'noopener'} aria-label={project.name} style="--brand: {project.color};">
-            <span class="row__logo" aria-hidden="true">
-              <img src={project.logo} alt="" loading="lazy" width="48" height="48" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-              <span class="row__fallback" style="display:none; color:var(--brand); font-weight:700; font-size:14px;">{project.name}</span>
-            </span>
-            <span class="row__name">{project.name}</span>
-            <span class="row__kind">{project.category}</span>
-            <span class="row__status">{project.inProduction ? 'Cliente · Em produção' : 'Cliente'}</span>
-            <span class="row__arrow" aria-hidden="true">
-              <Icon name="arrow-right" size={18} />
-            </span>
-          </a>
-        </li>
-      ))}
+      {clients.map((project, i) => {
+        const target = project.url === '#' ? '_self' : '_blank';
+        const rel = project.url === '#' ? '' : 'noopener';
+        const href = project.url === '#' ? 'javascript:void(0)' : project.url;
+        const statusText = project.inProduction ? 'Cliente · Em produção' : 'Cliente';
+        return (
+          <li class="row reveal" data-index={i}>
+            <a class="row__link" href={href} target={target} rel={rel} aria-label={project.name} style={`--brand: ${project.color};`}>
+              <span class="row__logo" aria-hidden="true">
+                <img src={project.logo} alt="" loading="lazy" width="48" height="48" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                <span class="row__fallback" style="display:none; color:var(--brand); font-weight:700; font-size:14px;">{project.name}</span>
+              </span>
+              <span class="row__name">{project.name}</span>
+              <span class="row__kind">{project.category}</span>
+              <span class="row__status">{statusText}</span>
+              <span class="row__arrow" aria-hidden="true">
+                <Icon name="arrow-right" size={18} />
+              </span>
+            </a>
+          </li>
+        )
+      })}
     </ul>
   </div>
 </section>

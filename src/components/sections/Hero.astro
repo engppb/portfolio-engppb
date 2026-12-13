@@ -23,14 +23,14 @@ const { t } = Astro.props;
     <h1 id="hero-title" class="hero__title" data-split>{t.hero.title}</h1>
 
     <div class="hero__ctas">
-      <MagneticButton href="#projetos" variant="light" size="default">
+      <a href="#projetos" class="btn magnetic btn--light">
         <span>{t.hero.cta1}</span>
         <Icon name="arrow-right" size={18} />
-      </MagneticButton>
-      <MagneticButton href="https://wa.me/5581981448976" target="_blank" rel="noopener" variant="ghost">
+      </a>
+      <a href="https://wa.me/5581981448976" target="_blank" rel="noopener" class="btn magnetic btn--ghost">
         <Icon name="whatsapp" size={18} />
         <span>WhatsApp</span>
-      </MagneticButton>
+      </a>
     </div>
   </div>
 

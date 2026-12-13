@@ -21,28 +21,24 @@ const { t } = Astro.props;
         <p class="contact__lead reveal">{t.contact.lead}</p>
 
         <div class="contact__ctas reveal">
-          <MagneticButton
+          <a
             href="https://wa.me/5581981448976"
             target="_blank"
             rel="noopener"
-            variant="light"
-            size="big"
-            class="btn--wa"
+            class="btn magnetic btn--light btn--big btn--wa"
           >
             <Icon name="whatsapp" size={22} ariaHidden={true} />
             <span>WhatsApp · +55 81 98144-8976</span>
-          </MagneticButton>
+          </a>
 
           <div class="mail">
-            <MagneticButton
+            <a
               href="mailto:engppb@icloud.com"
-              variant="ghost"
-              size="big"
-              class="btn--mail"
+              class="btn magnetic btn--ghost btn--big btn--mail"
             >
               <Icon name="mail" size={22} ariaHidden={true} />
               <span>engppb@icloud.com</span>
-            </MagneticButton>
+            </a>
             <button type="button" class="mail__copy" id="copy-mail" data-copy="engppb@icloud.com" aria-label={t.contact.copy}>
               <Icon name="copy" size={18} ariaHidden={true} />
               <span>{t.contact.copy}</span>
@@ -253,30 +249,4 @@ const { t } = Astro.props;
   }
 </style>
 
-<script>
-  const copyBtn = document.getElementById('copy-mail');
-  if (copyBtn) {
-    copyBtn.addEventListener('click', async () => {
-      const email = copyBtn.dataset.copy;
-      try {
-        await navigator.clipboard.writeText(email);
-        copyBtn.classList.add('copied');
-        copyBtn.querySelector('span').textContent = 'Copiado!';
-        setTimeout(() => {
-          copyBtn.classList.remove('copied');
-          copyBtn.querySelector('span').textContent = 'Copiar';
-        }, 2000);
-      } catch (e) {
-        // fallback
-        const input = document.createElement('input');
-        input.value = email;
-        document.body.appendChild(input);
-        input.select();
-        document.execCommand('copy');
-        document.body.removeChild(input);
-        copyBtn.classList.add('copied');
-        setTimeout(() => copyBtn.classList.remove('copied'), 2000);
-      }
-    });
-  }
-</script>
+

@@ -22,57 +22,65 @@ const list = featuredOnly ? getFeaturedProjects() : projects;
     </div>
 
     <div class="wall" id="wall" role="list">
-      {list.map((project, i) => (
-        <article
-          class="tile reveal"
-          role="listitem"
-          style="--brand: {project.color}; --ink: {project.color.startsWith('#F') || project.color.startsWith('#E') || project.color.startsWith('#C') ? 'dark' : 'light'};"
-          data-index={i}
-        >
-          <span class="tile__fill" aria-hidden="true"></span>
+      {list.map((project, i) => {
+        const ink = project.color.startsWith('#F') || project.color.startsWith('#E') || project.color.startsWith('#C') ? 'dark' : 'light';
+        const statusText = project.demo ? (project.inProduction ? 'Demo web' : 'Em produção') : 'Projeto próprio';
+        const target = project.url === '#' ? '_self' : '_blank';
+        const rel = project.url === '#' ? '' : 'noopener';
+        const href = project.url === '#' ? 'javascript:void(0)' : project.url;
+        const ctaText = t.projects.lead.split('.')[0];
+        return (
+          <article
+            class="tile reveal"
+            role="listitem"
+            style={`--brand: ${project.color}; --ink: ${ink};`}
+            data-index={i}
+          >
+            <span class="tile__fill" aria-hidden="true"></span>
 
-          <div class="tile__top">
-            <span class="tile__kind">{project.category}</span>
-            <span class="tile__status">
-              {project.demo && <span class="demo-badge">{project.inProduction ? 'Demo web' : 'Em produção'}</span>}
-              {!project.demo && <span>Projeto próprio</span>}
-            </span>
-          </div>
+            <div class="tile__top">
+              <span class="tile__kind">{project.category}</span>
+              <span class="tile__status">
+                {project.demo && <span class="demo-badge">{statusText}</span>}
+                {!project.demo && <span>{statusText}</span>}
+              </span>
+            </div>
 
-          <div class="tile__logos" aria-hidden="true">
-            <img
-              class="tile__logo tile__logo--mono"
-              src={project.logo}
-              alt=""
-              loading="lazy"
-              onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
-            />
-            <img
-              class="tile__logo tile__logo--color"
-              src={project.logo}
-              alt=""
-              loading="lazy"
-              style="display:none;"
-            />
-            <span class="tile__fallback" style="display:none; color:var(--brand); font-weight:700; font-size:14px; text-transform:uppercase; letter-spacing:0.06em;">
-              {project.name}
-            </span>
-          </div>
+            <div class="tile__logos" aria-hidden="true">
+              <img
+                class="tile__logo tile__logo--mono"
+                src={project.logo}
+                alt=""
+                loading="lazy"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+              />
+              <img
+                class="tile__logo tile__logo--color"
+                src={project.logo}
+                alt=""
+                loading="lazy"
+                style="display:none;"
+              />
+              <span class="tile__fallback" style="display:none; color:var(--brand); font-weight:700; font-size:14px; text-transform:uppercase; letter-spacing:0.06em;">
+                {project.name}
+              </span>
+            </div>
 
-          <span class="tile__name">{project.name}</span>
+            <span class="tile__name">{project.name}</span>
 
-          <a class="tile__cta" href={project.url === '#' ? 'javascript:void(0)' : project.url} target={project.url === '#' ? '_self' : '_blank'} rel={project.url === '#' ? '' : 'noopener'} aria-label={`Ver projeto ${project.name}`}>
-            <span>{t.projects.lead.split('.')[0]}</span>
-            <Icon name="arrow-right" size={18} ariaHidden={true} />
-          </a>
+            <a class="tile__cta" href={href} target={target} rel={rel} aria-label={`Ver projeto ${project.name}`}>
+              <span>{ctaText}</span>
+              <Icon name="arrow-right" size={18} ariaHidden={true} />
+            </a>
 
-          <div class="tile__tags" aria-hidden="true">
-            {project.tags.slice(0, 4).map(tag => (
-              <span class="tile__tag">{tag}</span>
-            ))}
-          </div>
-        </article>
-      ))}
+            <div class="tile__tags" aria-hidden="true">
+              {project.tags.slice(0, 4).map(tag => (
+                <span class="tile__tag">{tag}</span>
+              ))}
+            </div>
+          </article>
+        )
+      })}
     </div>
   </div>
 </section>
